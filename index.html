@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<title>JSON 格式化工具 - 在线美化/压缩/校验 JSON | 知办库</title>
+<meta name="description" content="免费在线 JSON 格式化工具：美化（pretty-print）、压缩（minify）、语法校验，错误精确定位到行列。浏览器本地处理，不上传，无需安装。">
+<meta name="keywords" content="json格式化,json美化,json压缩,json校验,json formatter online,json pretty print">
+<link rel="canonical" href="https://www.zhibanku.com/dev-tools/json-formatter.html">
+<meta property="og:site_name" content="知办库">
+<meta property="og:title" content="JSON 格式化工具 - 在线美化/压缩/校验 JSON">
+<meta property="og:description" content="美化、压缩、校验 JSON，错误精确定位到行列。100% 浏览器本地处理，数据不上传。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zhibanku.com/dev-tools/json-formatter.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON 格式化工具","url":"https://www.zhibanku.com/dev-tools/json-formatter.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["JSON 美化格式化","JSON 压缩","JSON 语法校验","错误行列定位"]}
+</script>
+<style>
+:root{--primary:#046bd2;--grad:linear-gradient(135deg,#046bd2 0%,#7c3aed 55%,#2563eb 100%);--text:#1f2937;--text-2:#6b7280;--border:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:#f6f7fb;color:var(--text);font-size:14px}
+.container{max-width:900px;margin:0 auto;padding:20px}
+.site-header{background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-size:18px;font-weight:800;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.main-nav{display:flex;gap:16px;flex-wrap:wrap}
+.main-nav a{color:var(--text-2);text-decoration:none;font-size:14px}
+.main-nav a:hover{color:var(--primary)}
+.hero{background:var(--grad);border-radius:16px;padding:28px 24px;color:#fff;margin-bottom:18px;text-align:center}
+.hero h1{font-size:24px;font-weight:800;margin-bottom:8px}
+.hero p{opacity:.92;font-size:14px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.tool-head{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:14px}
+.tool-head .priv{color:#16a34a;font-weight:600}
+textarea{width:100%;height:220px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:'Consolas','Monaco',monospace;font-size:13px;resize:vertical;outline:none;background:#fff}
+textarea:focus{border-color:var(--primary)}
+.btn-row{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+button{background:var(--grad);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:14px;cursor:pointer;transition:filter .15s;font-weight:600}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:#f5f3ff;color:#3730a3;border:1px solid #ddd6fe}
+button.ghost:hover{background:#ede9fe}
+#out{margin-top:10px}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-wrap;line-height:1.7}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7}
+pre.out{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;max-height:320px;overflow-y:auto;line-height:1.6}
+.sec{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.sec h2{font-size:18px;margin-bottom:12px;color:#0f172a}
+.sec ol,.sec ul{margin-left:20px;margin-bottom:8px}
+.sec li{margin-bottom:6px;line-height:1.8}
+details{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;color:#3730a3}
+details p{margin-top:6px;color:#475569;line-height:1.8}
+.kw{font-size:12px;color:#94a3b8;margin-top:16px}
+.desktop-dl-card{display:flex;gap:14px;background:#fff;border:1px solid #ddd6fe;border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.desktop-dl-icon{font-size:34px;line-height:1}
+.desktop-dl-body{flex:1}
+.desktop-dl-title{font-size:15.5px;font-weight:800;color:#3730a3;margin-bottom:4px}
+.desktop-dl-desc{font-size:13px;color:#4b5563;line-height:1.7;margin-bottom:10px}
+.desktop-dl-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.desktop-dl-btn{background:var(--grad);color:#fff;text-decoration:none;border-radius:8px;padding:8px 16px;font-size:13.5px;font-weight:700;transition:filter .15s}
+.desktop-dl-btn:hover{filter:brightness(1.08)}
+.desktop-dl-btn-ghost{background:#f5f3ff;color:var(--primary);text-decoration:none;border:1px solid #ddd6fe;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:600}
+.desktop-dl-btn-ghost:hover{background:#ede9fe}
+.desktop-dl-meta{font-size:12px;color:#6b7280}
+.guide{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid #ddd6fe;border-radius:12px}
+.guide-title{font-weight:700;color:#3730a3;margin-bottom:8px;font-size:13.5px}
+.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.guide-links a{display:inline-block;padding:6px 12px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;color:#4c1d95;font-size:13px;font-weight:600;text-decoration:none}
+.guide-links a:hover{background:#ede9fe}
+.guide-note{font-size:12px;color:var(--text-2)}
+.footer{text-align:center;color:#9ca3af;font-size:12px;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/"><span class="logo-mark">知</span>知办库</a>
+    <nav class="main-nav">
+      <a href="/ai/">AI 工具</a><a href="/software/">软件工具</a><a href="/templates/">办公模板</a>
+      <a href="/tutorial/">效率教程</a><a href="/pdf-tools.html">PDF 工具</a><a href="/image-tools.html">图片工具</a>
+      <a href="/dev-tools.html" style="color:#046bd2;font-weight:700">开发工具</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>🧾 JSON 格式化工具</h1>
+    <p>美化、压缩、校验 JSON，错误精确定位到行列。全部在浏览器本地运行，数据不上传。</p>
+  </div>
+
+  <div class="panel">
+    <div class="tool-head"><span>🧾 JSON Formatter</span><span class="priv">🔒 100% 本地处理 - 文件不会上传</span></div>
+    <textarea id="input" placeholder='在此粘贴 JSON，例如：{"name":"知办库","tools":["格式化","校验"]}'></textarea>
+    <div class="btn-row">
+      <button onclick="doFormat()">格式化</button>
+      <button onclick="doMinify()">压缩</button>
+      <button onclick="doValidate()">校验</button>
+      <button class="ghost" onclick="clearAll()">清空</button>
+      <button class="ghost" onclick="copyOut()">复制结果</button>
+    </div>
+    <div id="out"></div>
+  </div>
+
+  <div class="sec">
+    <h2>使用说明</h2>
+    <ol>
+      <li>将 JSON 粘贴或输入到上方输入框中。</li>
+      <li>点击 <b>格式化</b> 美化缩进显示，或点击 <b>压缩</b> 合并为单行。</li>
+      <li>点击 <b>校验</b> 检查语法——错误会显示精确的行号和列号。</li>
+      <li>复制结果——数据全程不会离开你的设备。</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <h2>功能特点</h2>
+    <ul>
+      <li>美化格式化：2 空格缩进，层级清晰</li>
+      <li>压缩：一键合并为单行，减小体积</li>
+      <li>语法校验：错误精确到行号和列号</li>
+      <li>支持嵌套对象、数组、Unicode 中文内容</li>
+      <li>100% 本地处理 - 隐私安全、即时响应</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>常见问题</h2>
+    <details><summary>我的 JSON 会传到服务器吗？</summary><p>不会。所有处理都在你的浏览器本地通过 JavaScript 完成，数据不会离开你的设备。</p></details>
+    <details><summary>为什么我的 JSON 校验失败？</summary><p>常见原因：多余的逗号、用了单引号（JSON 要求双引号）、键名未加引号、或者包含注释。校验器会显示精确位置帮助你修复。</p></details>
+    <details><summary>可以格式化很大的 JSON 吗？</summary><p>可以。它能处理大型文档，不过由于所有计算都在本机进行，超大文件可能需要稍等片刻。</p></details>
+    <details><summary>这个工具免费吗？</summary><p>完全免费，无需注册，无使用次数限制。</p></details>
+  </div>
+
+  <p class="kw">关键词：json格式化, json美化, json压缩, json校验, 在线json工具, json pretty print, json formatter online</p>
+</div>
+
+<footer class="footer">
+  知办库 - AI工具、办公效率、数字化资源分享平台 · <a href="/about.html">关于</a> · <a href="/sitemap.xml">站点地图</a><br>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">蜀ICP备2026047460号</a>
+</footer>
+
+<script>
+var input = document.getElementById('input');
+var out = document.getElementById('out');
+
+function parseJSON() {
+  var text = input.value.trim();
+  if (!text) { out.innerHTML = '<div class="err">请先输入 JSON 内容。</div>'; return null; }
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    var msg = e.message || '无效 JSON';
+    var m = msg.match(/position (\d+)/);
+    var pos = m ? parseInt(m[1]) : -1;
+    var line = 1, col = 1;
+    if (pos >= 0) {
+      var before = text.substring(0, pos);
+      line = before.split('\n').length;
+      col = pos - before.lastIndexOf('\n');
+    }
+    out.innerHTML = '<div class="err">❌ JSON 无效<br>错误：' + escapeHtml(msg) +
+      (pos >= 0 ? '<br>位置：第 ' + line + ' 行，第 ' + col + ' 列' : '') + '</div>';
+    return null;
+  }
+}
+
+function doFormat() {
+  var obj = parseJSON();
+  if (obj === null) return;
+  out.innerHTML = '<pre class="out">' + escapeHtml(JSON.stringify(obj, null, 2)) + '</pre>';
+}
+
+function doMinify() {
+  var obj = parseJSON();
+  if (obj === null) return;
+  out.innerHTML = '<pre class="out">' + escapeHtml(JSON.stringify(obj)) + '</pre>';
+}
+
+function doValidate() {
+  var obj = parseJSON();
+  if (obj === null) return;
+  var len = input.value.trim().length;
+  out.innerHTML = '<div class="ok">✅ JSON 有效 - 共 ' + len + ' 个字符，结构正确。</div>';
+}
+
+function clearAll() { input.value = ''; out.innerHTML = ''; }
+
+function copyOut() {
+  var pre = out.querySelector('pre');
+  if (!pre) { out.innerHTML = '<div class="err">还没有可复制的结果。</div>'; return; }
+  var text = pre.textContent;
+  function done() { out.innerHTML += '<div class="ok">✅ 已复制到剪贴板</div>'; }
+  function legacy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(legacy);
+  } else {
+    legacy();
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>
